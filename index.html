@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi San Valentín?</title>
+
+<style>
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    color: white;
+}
+
+/* Estrellas */
+.stars{
+    width: 1px;
+    height: 1px;
+    background: white;
+    position: absolute;
+    box-shadow:
+        100px 200px white,
+        300px 400px white,
+        500px 100px white,
+        700px 300px white,
+        900px 500px white,
+        200px 600px white,
+        400px 700px white,
+        800px 200px white,
+        1000px 300px white;
+    animation: animStars 50s linear infinite;
+}
+
+@keyframes animStars {
+    from {transform: translateY(0px);}
+    to {transform: translateY(-2000px);}
+}
+
+/* Corazones flotando */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: #ff4d6d;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0) scale(1); opacity: 1;}
+    100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+}
+
+h1{
+    margin-top: 80px;
+    font-size: 2.2rem;
+    padding: 0 15px;
+}
+
+button{
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+#si{
+    background-color: #4CAF50;
+    color: white;
+}
+
+#no{
+    background-color: #f44336;
+    color: white;
+    position: absolute;
+}
+
+.carta{
+    display: none;
+    margin: 40px auto;
+    font-size: 18px;
+    padding: 25px;
+    max-width: 90%;
+    background: white;
+    color: black;
+    border-radius: 15px;
+    box-shadow: 0px 0px 25px rgba(255,255,255,0.5);
+    animation: aparecer 1.5s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 768px){
+    h1 { font-size: 40px; }
+    .carta { font-size: 22px; max-width: 700px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<h1 id="pregunta">¿me amas?</h1>
+
+<button id="si" onclick="aceptar()">Sí 💘</button>
+<button id="no" onmouseover="moverNo()">No 💔</button>
+
+<div class="carta" id="carta">
+<h2>💌 Para ti...</h2>
+<p>
+Gracias por decir que sí… 💖<br><br>
+Es la segunda vez que hago esto, pero esta vez lo hago con más amor, espero me salga bien :3<br><br>
+Quiero que sepas que te amo mucho, quiero que sepas que te admiro mucho <3<br><br>
+
+<b>Mi pensamiento vagabundo...:</b><br><br>
+
+Eres ese pensamiento vagabundo que recorre cada rincón de mi mente,
+el que aparece sin avisar y se queda sin querer irse.<br><br>
+Eres aquel pensamiento que me hace disfrutar el pensar.<br><br>
+Eres aquel pensamiento que nunca, pero nunca, saldrá de mi mente, por más que ella deje de vivir...<br><br>
+</p>
+</div>
+
+<!-- 🎵 Música romántica -->
+<audio id="musica" loop>
+    <source src="https://files.catbox.moe/vjg5qv.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tamañoSi = 18;
+
+function moverNo(){
+    let botonNo = document.getElementById("no");
+
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+
+    tamañoSi += 3;
+    document.getElementById("si").style.fontSize = tamañoSi + "px";
+}
+
+function aceptar(){
+    document.getElementById("pregunta").style.display = "none";
+    document.getElementById("si").style.display = "none";
+    document.getElementById("no").style.display = "none";
+    document.body.style.overflow = "auto";
+
+    let carta = document.getElementById("carta");
+    carta.style.display = "block";
+
+    // 🎶 Música con fade romántico
+    let musica = document.getElementById("musica");
+    musica.volume = 0;
+    musica.currentTime = 0;
+    musica.play();
+
+    let volumen = 0;
+    let fade = setInterval(() => {
+        if (volumen < 0.4) {
+            volumen += 0.02;
+            musica.volume = volumen;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+
+    crearCorazones();
+}
+
+function crearCorazones(){
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+
+    }, 500);
+}
+</script>
+
+</body>
+</html>
